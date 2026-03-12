@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Академия Буше · Твой личный рост</title>
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fcf9f5;
+            color: #2e241f;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        
+        :root {
+            --dark: #2e241f;
+            --primary: #b45f2b;
+            --primary-light: #d68a5c;
+            --bg-light: #fcf9f5;
+            --bg-card: #ffffff;
+            --text-dark: #2e241f;
+            --text-muted: #5f4d3d;
+            --border-light: #e9dbd0;
+            --success: #2b8c5e;
+        }
+        
+        .navbar {
+            background: var(--dark);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+        
+        .logo span {
+            font-weight: 400;
+            font-size: 1rem;
+            color: #d4c5b8;
+            margin-left: 8px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: #e9dbd0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+            border-bottom-color: var(--primary);
+        }
+        
+        .btn-nav {
+            background: var(--primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        
+        .btn-nav:hover {
+            background: #9a4f23;
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #9a4f23;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(180,95,43,0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+        }
+        
+        .btn-outline:hover {
+            background: var(--dark);
+            color: white;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+        
+        .section-sub {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 48px;
+        }
+        
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-light);
+            transition: 0.2s;
+            height: 100%;
+        }
+        
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(180,95,43,0.08);
+        }
+        
+        .badge {
+            background: var(--dark);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #fcf9f5 100%);
+            padding: 60px 0;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            border: 1px solid var(--border-light);
+            font-weight: 600;
+        }
+        
+        .stat-item i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+        
+        .dark-section {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .dark-section .section-title {
+            color: white;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            margin-bottom: 16px;
+        }
+        
+        .event-date {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .track-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--border-light);
+        }
+        
+        .track-number {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-light);
+            transition: 0.2s;
+            height: 100%;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: #d4c5b8;
+            padding: 60px 0 30px;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        .social-links a {
+            color: #d4c5b8;
+            font-size: 1.4rem;
+            margin-right: 20px;
+            transition: 0.2s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a3d33;
+        }
+        
+        /* Пуш-уведомление */
+        .push-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            color: var(--dark);
+            padding: 16px 24px;
+            border-radius: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            border-left: 4px solid var(--success);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 350px;
+        }
+        
+        .push-notification.show {
+            transform: translateX(0);
+        }
+        
+        .push-icon {
+            background: var(--success);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .push-content {
+            flex: 1;
+        }
+        
+        .push-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        
+        .push-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        @media (max-width: 1000px) {
+            .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+        
+        @media (max-width: 700px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ПУШ-УВЕДОМЛЕНИЕ -->
+    <div id="pushNotification" class="push-notification">
+        <div class="push-icon"><i class="fas fa-check"></i></div>
+        <div class="push-content">
+            <div class="push-title">Заявка отправлена!</div>
+            <div class="push-text">Мы свяжемся с вами в ближайшее время</div>
+        </div>
+    </div>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">
+                АКАДЕМИЯ БУШЕ <span>личный рост</span>
+            </div>
+            <div class="nav-links">
+                <a href="#events">СОБЫТИЯ</a>
+                <a href="#external">ОТКРЫТАЯ</a>
+                <a href="#internal">КАРЬЕРНАЯ</a>
+                <a href="#campus">КАМПУС</a>
+                <a href="#contacts">КОНТАКТЫ</a>
+            </div>
+            <a class="btn-nav scroll-to-contacts">ЗАПИСАТЬСЯ</a>
+        </div>
+    </nav>
+
+    <!-- HERO СЕКЦИЯ -->
+    <section class="hero">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; min-height: 600px;">
+                <!-- Левая колонка -->
+                <div>
+                    <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 24px;">
+                        <span style="background: var(--primary); color: white; padding: 6px 16px; border-radius: 40px; font-weight: 600; font-size: 0.9rem;">САНКТ-ПЕТЕРБУРГ · 2026</span>
+                        <span style="color: var(--text-muted);"><i class="fas fa-check-circle" style="color: var(--primary);"></i> НАБОР ОТКРЫТ</span>
+                    </div>
+                    
+                    <h1 style="font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 24px; color: var(--dark);">
+                        Твой личный<br>рост начинается<br><span style="color: var(--primary);">здесь</span>
+                    </h1>
+                    
+                    <p style="font-size: 1.3rem; color: var(--text-muted); margin-bottom: 32px; max-width: 500px;">
+                        Академия Буше — это система, где каждый видит своё будущее: пекарь, продавец, технолог, комплектовщик.
+                    </p>
+                    
+                    <div style="display: flex; gap: 30px; margin-bottom: 40px;">
+                        <div><div style="font-size: 2rem; font-weight: 800; color: var(--primary);">75+</div><div style="color: var(--text-muted);">точек</div></div>
+                        <div><div style="font-size: 2rem; font-weight: 800; color: var(--primary);">2</div><div style="color: var(--text-muted);">производства</div></div>
+                        <div><div style="font-size: 2rem; font-weight: 800; color: var(--primary);">1860</div><div style="color: var(--text-muted);">сотрудников</div></div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 16px;">
+                        <a class="btn scroll-to-external" style="padding: 16px 36px; font-size: 1.1rem;">Выбрать курс →</a>
+                        <a class="btn btn-outline scroll-to-events" style="padding: 16px 36px; font-size: 1.1rem;">События</a>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка с фото -->
+                <div style="position: relative;">
+                    <div style="border-radius: 40px; height: 500px; overflow: hidden; box-shadow: 0 30px 40px -20px rgba(0,0,0,0.3); background: var(--primary-light);">
+                        <img src="pekar.jpg" 
+                             alt="Пекарь Буше" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    
+                    <!-- Карточка с цитатой -->
+                    <div style="position: absolute; bottom: -20px; left: -20px; background: white; border-radius: 24px; padding: 28px; box-shadow: 0 25px 35px -10px rgba(0,0,0,0.15); max-width: 300px; border-left: 6px solid var(--primary);">
+                        <div style="display: flex; gap: 4px; margin-bottom: 12px;">
+                            <i class="fas fa-star" style="color: #ffb800;"></i><i class="fas fa-star" style="color: #ffb800;"></i>
+                            <i class="fas fa-star" style="color: #ffb800;"></i><i class="fas fa-star" style="color: #ffb800;"></i>
+                            <i class="fas fa-star" style="color: #ffb800;"></i>
+                        </div>
+                        <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 16px; font-style: italic; color: var(--dark);">
+                            "Начинал помощником пекаря два года назад. Сейчас — старший пекарь и наставник. Здесь реально растут"
+                        </p>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid var(--primary); background: var(--primary-light); display: flex; align-items: center; justify-content: center; color: white;">
+                                АП
+                            </div>
+                            <div>
+                                <div style="font-weight: 700;">Алексей Петров</div>
+                                <div style="color: var(--primary); font-size: 0.85rem;">Старший пекарь</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="position: absolute; top: 20px; right: 20px; background: var(--primary); color: white; padding: 10px 20px; border-radius: 60px; font-weight: 600;">
+                        🔥 мастер-класс 11 апреля
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СОБЫТИЯ (ЛЕКТОРИЙ) -->
+    <section id="events" style="background: #f5efe8;">
+        <div class="container">
+            <span class="badge">📅 СОБЫТИЯ</span>
+            <h2 class="section-title">Ближайшие лекции и мастер-классы</h2>
+            <p class="section-sub">Открытые мероприятия для всех желающих. Вход свободный, нужна регистрация.</p>
+            
+            <div class="grid-2">
+                <div>
+                    <div class="event-card">
+                        <div class="event-date">15 апреля · 19:00</div>
+                        <h3 style="margin: 10px 0;">Как за 8 часов зерно становится хлебом</h3>
+                        <p style="color: var(--text-muted);"><i class="fas fa-map-pin"></i> Производство Буше, пр. Обуховской обороны</p>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;"><i class="fas fa-user"></i> Анна Ковалёва, технолог</p>
+                        <a class="btn scroll-to-contacts" style="padding: 10px 24px;">Записаться</a>
+                    </div>
+                    
+                    <div class="event-card">
+                        <div class="event-date">22 апреля · 18:30</div>
+                        <h3 style="margin: 10px 0;">Мастер-класс: идеальный бородинский</h3>
+                        <p style="color: var(--text-muted);"><i class="fas fa-map-pin"></i> Учебный центр, ул. Рубинштейна 12</p>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;"><i class="fas fa-user"></i> Дмитрий Соколов, шеф-пекарь</p>
+                        <a class="btn scroll-to-contacts" style="padding: 10px 24px;">Записаться</a>
+                    </div>
+                    
+                    <div class="event-card">
+                        <div class="event-date">28 апреля · 16:00</div>
+                        <h3 style="margin: 10px 0;">От продавца до регионального менеджера</h3>
+                        <p style="color: var(--text-muted);"><i class="fas fa-map-pin"></i> Онлайн (трансляция)</p>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;"><i class="fas fa-user"></i> Елена Успенская, операционный директор</p>
+                        <a class="btn scroll-to-contacts" style="padding: 10px 24px;">Записаться</a>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(145deg, #fff, #fcf6f0);">
+                    <span class="badge" style="background: var(--primary);">🔥 ГОРЯЩЕЕ СОБЫТИЕ</span>
+                    <img src="cofee.jpg" alt="Кофейная пенка" class="event-image">
+                    <h2 style="font-size: 2rem; margin: 20px 0 10px;">Тайны кофейной пенки</h2>
+                    <p style="font-size: 1.2rem;">Мастер-класс по латте-арту</p>
+                    <p style="margin: 15px 0;"><strong>11 апреля, 18:00</strong> · Кафе на Невском 45</p>
+                    <div style="margin: 20px 0;">
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Живая работа с кофемашиной</p>
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Навык от бариста Буше</p>
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Осталось 8 мест</p>
+                    </div>
+                    <a class="btn scroll-to-contacts" style="width: 100%; text-align: center;">Записаться бесплатно</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТКРЫТАЯ АКАДЕМИЯ (бывшая ВНЕШНЯЯ) -->
+    <section id="external">
+        <div class="container">
+            <span class="badge">🎓 ОТКРЫТАЯ АКАДЕМИЯ</span>
+            <h2 class="section-title">Приходи учиться — уходи с оффером</h2>
+            <p class="section-sub">Бесплатные интенсивы для всех. Сдай экзамен — получи 5 000–10 000 ₽ и гарантированную работу</p>
+            
+            <div class="grid-3">
+                <div class="course-card">
+                    <i class="fas fa-bread-slice" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    <h3 style="margin: 15px 0;">Пекарское дело</h3>
+                    <p>4 недели, работа на реальном оборудовании</p>
+                    <div class="price">5 000 ₽</div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">выплата после экзамена</p>
+                    <div style="margin: 20px 0;">
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Помощник пекаря → пекарь</p>
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Гарантированный оффер</p>
+                    </div>
+                    <a class="btn-outline btn scroll-to-contacts" style="width: 100%;">Стать частью</a>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-cash-register" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    <h3 style="margin: 15px 0;">Мастер сервиса</h3>
+                    <p>3 недели: работа с гостями, касса</p>
+                    <div class="price">5 000 ₽</div>
+                    <div style="margin: 20px 0;">
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Стажировка в лучших точках</p>
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Приглашение в команду</p>
+                    </div>
+                    <a class="btn-outline btn scroll-to-contacts" style="width: 100%;">Стать частью</a>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-boxes" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    <h3 style="margin: 15px 0;">Комплектовщик</h3>
+                    <p>2 недели: скорость, организация склада</p>
+                    <div class="price">5 000 ₽</div>
+                    <div style="margin: 20px 0;">
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Современный склад</p>
+                        <p><i class="fas fa-check" style="color: var(--primary);"></i> Стабильный доход</p>
+                    </div>
+                    <a class="btn-outline btn scroll-to-contacts" style="width: 100%;">Стать частью</a>
+                </div>
+            </div>
+            
+            <div style="background: var(--dark); border-radius: 40px; padding: 40px; margin-top: 40px; color: white;">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="color: white;">🎥 Попробуй онлайн</h3>
+                        <p style="color: #d4c5b8;">Бесплатные 5-минутные видео-курсы</p>
+                    </div>
+                    <a class="btn">Начать обучение</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАРЬЕРНАЯ АКАДЕМИЯ (бывшая ВНУТРЕННЯЯ) -->
+    <section id="internal" class="dark-section">
+        <div class="container">
+            <span class="badge" style="background: var(--primary);">📈 КАРЬЕРНАЯ АКАДЕМИЯ</span>
+            <h2 class="section-title">Карта твоего роста</h2>
+            <p style="color: #d4c5b8; font-size: 1.2rem; max-width: 700px; margin-bottom: 40px;">Прозрачные треки: каждый знает, что делать, чтобы вырасти и сколько будет получать</p>
+            
+            <div class="grid-2" style="margin-bottom: 40px;">
+                <div class="card" style="background: #3d322b;">
+                    <h3 style="color: white;">Производственный трек</h3>
+                    <div style="margin-top: 20px;">
+                        <div class="track-step">
+                            <span class="track-number">1</span>
+                            <span style="color: white;">Помощник пекаря → Пекарь</span>
+                        </div>
+                        <div class="track-step">
+                            <span class="track-number">2</span>
+                            <span style="color: white;">Пекарь → Старший пекарь</span>
+                        </div>
+                        <div class="track-step">
+                            <span class="track-number">3</span>
+                            <span style="color: white;">Мастер смены → Технолог</span>
+                        </div>
+                        <div class="track-step">
+                            <span class="track-number">4</span>
+                            <span style="color: white;">Руководитель производства</span>
+                        </div>
+                    </div>
+                    <a class="btn scroll-to-contacts" style="margin-top: 20px; width: 100%;">Построить свой путь</a>
+                </div>
+                
+                <div class="card" style="background: #3d322b;">
+                    <h3 style="color: white;">Розничный трек</h3>
+                    <div style="margin-top: 20px;">
+                        <div class="track-step">
+                            <span class="track-number">1</span>
+                            <span style="color: white;">Продавец → Старший продавец</span>
+                        </div>
+                        <div class="track-step">
+                            <span class="track-number">2</span>
+                            <span style="color: white;">Администратор → Управляющий</span>
+                        </div>
+                        <div class="track-step">
+                            <span class="track-number">3</span>
+                            <span style="color: white;">Куратор точек → Региональный менеджер</span>
+                        </div>
+                    </div>
+                    <a class="btn scroll-to-contacts" style="margin-top: 20px; width: 100%;">Построить свой путь</a>
+                </div>
+            </div>
+            
+            <!-- Экспертный путь -->
+            <div style="background: var(--primary); border-radius: 32px; padding: 40px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <span class="badge" style="background: var(--dark); color: white;">⭐ ЭКСПЕРТНЫЙ ПУТЬ</span>
+                        <h3 style="color: white; font-size: 2rem; margin-top: 15px;">Расти в мастерстве</h3>
+                        <p style="color: #f0e3d8; max-width: 500px;">Мастер, наставник, эксперт по качеству — доплата и признание без руководящей роли</p>
+                    </div>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <span style="background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 40px; color: white;">➕ Мастер (+5 000 ₽)</span>
+                        <span style="background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 40px; color: white;">🧑‍🏫 Наставник</span>
+                        <span style="background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 40px; color: white;">⭐ Эксперт</span>
+                    </div>
+                </div>
+                <div style="margin-top: 30px;">
+                    <a class="btn scroll-to-contacts" style="background: var(--dark);">Узнать о экспертном пути</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БУШЕ-КАМПУС -->
+    <section id="campus">
+        <div class="container">
+            <span class="badge">🏛️ БУШЕ-КАМПУС</span>
+            <h2 class="section-title">Стань студентом Буше</h2>
+            <p class="section-sub">Партнёрство с колледжами: практика, стипендии, первый оффер ещё до диплома</p>
+            
+            <div class="grid-4">
+                <div class="card">
+                    <i class="fas fa-hand-holding-usd" style="font-size: 2rem; color: var(--primary);"></i>
+                    <h4>Стипендия</h4>
+                    <p>15 000 ₽ ежемесячно для лучших студентов</p>
+                    <a class="scroll-to-contacts" style="color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer;">Подробнее →</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-trophy" style="font-size: 2rem; color: var(--primary);"></i>
+                    <h4>Конкурс</h4>
+                    <p>«Молодой пекарь» — призы и оффер</p>
+                    <a class="scroll-to-contacts" style="color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer;">Участвовать →</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-building" style="font-size: 2rem; color: var(--primary);"></i>
+                    <h4>Практика</h4>
+                    <p>Зачитывается как учебная</p>
+                    <a class="scroll-to-contacts" style="color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer;">Оставить заявку →</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chalkboard" style="font-size: 2rem; color: var(--primary);"></i>
+                    <h4>Лекции</h4>
+                    <p>Эксперты Буше в колледжах</p>
+                    <a class="scroll-to-contacts" style="color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer;">Расписание →</a>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 16px; justify-content: center; margin-top: 40px; flex-wrap: wrap;">
+                <span class="stat-item">Петровский колледж</span>
+                <span class="stat-item">Колледж кулинарного мастерства</span>
+                <span class="stat-item">Пищевой техникум</span>
+                <span class="stat-item">СПбГЭУ</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ И ЗАПИСЬ -->
+    <section id="contacts" style="background: #f5efe8;">
+        <div class="container">
+            <div class="grid-2">
+                <div>
+                    <span class="badge">✏️ ЗАПИСЬ</span>
+                    <h2 class="section-title">Начни свой рост сегодня</h2>
+                    <p class="section-sub" style="margin-bottom: 20px;">Выбери событие или курс — мы пришлём напоминание</p>
+                    
+                    <div style="margin: 30px 0;">
+                        <p style="margin: 15px 0;"><i class="fas fa-phone" style="color: var(--primary); width: 30px;"></i> +7 (812) 555-34-45</p>
+                        <p style="margin: 15px 0;"><i class="fas fa-envelope" style="color: var(--primary); width: 30px;"></i> academy@bushe.ru</p>
+                        <p style="margin: 15px 0;"><i class="fas fa-map-marker-alt" style="color: var(--primary); width: 30px;"></i> Санкт-Петербург, наб. канала Грибоедова 7</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 20px;">
+                        <a class="btn">Telegram</a>
+                        <a class="btn btn-outline">WhatsApp</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Оставить заявку</h3>
+                    <form id="applicationForm" style="display: flex; flex-direction: column; gap: 20px;">
+                        <input type="text" placeholder="Имя" style="padding: 16px 20px; border-radius: 40px; border: 1px solid var(--border-light); font-size: 1rem;">
+                        <input type="email" placeholder="Email" style="padding: 16px 20px; border-radius: 40px; border: 1px solid var(--border-light);">
+                        <select style="padding: 16px 20px; border-radius: 40px; border: 1px solid var(--border-light);">
+                            <option>Хочу на лекторий</option>
+                            <option>Интересует курс пекаря</option>
+                            <option>Хочу в Кампус</option>
+                        </select>
+                        <button type="submit" class="btn" style="width: 100%;">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">АКАДЕМИЯ БУШЕ</div>
+                    <p>Твой личный рост в профессии</p>
+                    <div class="social-links" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 15px;">Разделы</h4>
+                    <p><a href="#events" style="color: #d4c5b8; text-decoration: none;">События</a></p>
+                    <p><a href="#external" style="color: #d4c5b8; text-decoration: none;">Открытая академия</a></p>
+                    <p><a href="#internal" style="color: #d4c5b8; text-decoration: none;">Карьерная академия</a></p>
+                    <p><a href="#campus" style="color: #d4c5b8; text-decoration: none;">Кампус</a></p>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 15px;">Направления</h4>
+                    <p>Производство</p>
+                    <p>Розница</p>
+                    <p>Логистика</p>
+                    <p>Офис</p>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 15px;">Контакты</h4>
+                    <p><i class="fas fa-phone"></i> +7 (812) 555-34-45</p>
+                    <p><i class="fas fa-envelope"></i> academy@bushe.ru</p>
+                    <p><i class="fas fa-map-pin"></i> СПб, наб. Грибоедова 7</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© Буше 2026 — Честность как стратегия</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Санкт-Петербург · Все факты и расчёты соответствуют кейсу</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Плавный скролл для навигации
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href').substring(1);
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Скролл к контактам
+        document.querySelectorAll('.scroll-to-contacts').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Скролл к событиям
+        document.querySelectorAll('.scroll-to-events').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('events').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Скролл к открытой академии
+        document.querySelectorAll('.scroll-to-external').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('external').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Обработка формы и пуш-уведомление
+        const push = document.getElementById('pushNotification');
+        
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Показываем уведомление
+            push.classList.add('show');
+            
+            // Сбрасываем форму
+            this.reset();
+            
+            // Через 3 секунды скрываем
+            setTimeout(() => {
+                push.classList.remove('show');
+            }, 3000);
+        });
+        
+        // Также показываем уведомление при клике на любую кнопку "Записаться" / "Стать частью"
+        document.querySelectorAll('.btn:not(.scroll-to-contacts):not(.scroll-to-events):not(.scroll-to-external)').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Если это не ссылка на другой раздел и не форма
+                if (!this.classList.contains('scroll-to-contacts') && 
+                    !this.classList.contains('scroll-to-events') && 
+                    !this.classList.contains('scroll-to-external')) {
+                    
+                    // Для кнопок в карточках событий и курсов
+                    if (this.closest('.event-card') || this.closest('.course-card') || this.closest('.card')) {
+                        e.preventDefault();
+                        
+                        push.classList.add('show');
+                        setTimeout(() => {
+                            push.classList.remove('show');
+                        }, 3000);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
